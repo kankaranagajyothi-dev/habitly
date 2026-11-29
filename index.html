@@ -56,6 +56,15 @@
 
         </section>
 
+        <!-- Weekly Activity Chart -->
+        <section class="weekly-section">
+            <div class="section-heading">
+                <h2>Weekly Activity 📊</h2>
+                <p>Your completed habits over the last 7 days</p>
+            </div>
+            <div class="weekly-chart" id="weeklyChart" role="img" aria-label="Habit completions for the last seven days"></div>
+        </section>
+
         <!-- Habit Section -->
         <section class="habit-section">
 
@@ -74,35 +83,45 @@
                     required
                 >
 
-                <!-- Emoji Dropdown -->
-                <select id="habitEmoji">
+                <!-- Click an emoji to choose it -->
+                <div class="emoji-picker" id="emojiPicker" role="group" aria-label="Choose an emoji">
+                    <button type="button" class="emoji-option selected" data-emoji="🌟" aria-label="Star" aria-pressed="true">🌟</button>
+                    <button type="button" class="emoji-option" data-emoji="📚" aria-label="Books" aria-pressed="false">📚</button>
+                    <button type="button" class="emoji-option" data-emoji="💧" aria-label="Water" aria-pressed="false">💧</button>
+                    <button type="button" class="emoji-option" data-emoji="🏃" aria-label="Exercise" aria-pressed="false">🏃</button>
+                    <button type="button" class="emoji-option" data-emoji="💻" aria-label="Coding" aria-pressed="false">💻</button>
+                    <button type="button" class="emoji-option" data-emoji="🌙" aria-label="Sleep" aria-pressed="false">🌙</button>
+                    <button type="button" class="emoji-option" data-emoji="🚶" aria-label="Walking" aria-pressed="false">🚶</button>
+                    <button type="button" class="emoji-option" data-emoji="🧘" aria-label="Meditation" aria-pressed="false">🧘</button>
+                    <button type="button" class="emoji-option" data-emoji="🍎" aria-label="Healthy food" aria-pressed="false">🍎</button>
+                    <button type="button" class="emoji-option" data-emoji="🎯" aria-label="Goals" aria-pressed="false">🎯</button>
+                    <button type="button" class="emoji-option" data-emoji="🎨" aria-label="Art" aria-pressed="false">🎨</button>
+                    <button type="button" class="emoji-option" data-emoji="✍️" aria-label="Writing" aria-pressed="false">✍️</button>
+                    <button type="button" class="emoji-option" data-emoji="🎵" aria-label="Music" aria-pressed="false">🎵</button>
+                    <button type="button" class="emoji-option" data-emoji="🏋️" aria-label="Fitness" aria-pressed="false">🏋️</button>
+                    <button type="button" class="emoji-option" data-emoji="❤️" aria-label="Health" aria-pressed="false">❤️</button>
+                    <button type="button" class="emoji-option" data-emoji="🌱" aria-label="Growth" aria-pressed="false">🌱</button>
+                    <button type="button" class="emoji-option" data-emoji="🧹" aria-label="Cleaning" aria-pressed="false">🧹</button>
+                    <button type="button" class="emoji-option" data-emoji="💰" aria-label="Saving" aria-pressed="false">💰</button>
+                    <button type="button" class="emoji-option" data-emoji="📝" aria-label="Study" aria-pressed="false">📝</button>
+                    <button type="button" class="emoji-option" data-emoji="🚴" aria-label="Cycling" aria-pressed="false">🚴</button>
+                    <button type="button" class="emoji-option" data-emoji="☕" aria-label="Coffee" aria-pressed="false">☕</button>
+                    <button type="button" class="emoji-option" data-emoji="🐶" aria-label="Pets" aria-pressed="false">🐶</button>
+                    <button type="button" class="emoji-option" data-emoji="🌞" aria-label="Sunshine" aria-pressed="false">🌞</button>
+                    <button type="button" class="emoji-option" data-emoji="🧠" aria-label="Mindfulness" aria-pressed="false">🧠</button>
+                </div>
 
-                    <option value="🌟">🌟 Star</option>
-                    <option value="📚">📚 Books</option>
-                    <option value="💧">💧 Water</option>
-                    <option value="🏃">🏃 Exercise</option>
-                    <option value="💻">💻 Coding</option>
-                    <option value="🌙">🌙 Sleep</option>
-                    <option value="🚶">🚶 Walking</option>
-                    <option value="🧘">🧘 Meditation</option>
-                    <option value="🍎">🍎 Healthy Food</option>
-                    <option value="🎯">🎯 Goals</option>
-                    <option value="🎨">🎨 Art</option>
-                    <option value="✍️">✍️ Writing</option>
-                    <option value="🎵">🎵 Music</option>
-                    <option value="🏋️">🏋️ Fitness</option>
-                    <option value="❤️">❤️ Health</option>
-                    <option value="🌱">🌱 Growth</option>
-                    <option value="🧹">🧹 Cleaning</option>
-                    <option value="💰">💰 Saving</option>
-                    <option value="📝">📝 Study</option>
-                    <option value="🚴">🚴 Cycling</option>
-
-                </select>
-
+                <input type="hidden" id="habitEmoji" value="🌟">
                 <button type="submit">+ Add Habit</button>
 
             </form>
+
+            <!-- Habit Filters -->
+            <div class="habit-filters" role="group" aria-label="Filter habits">
+                <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-btn" data-filter="done" aria-pressed="false">Done today</button>
+                <button type="button" class="filter-btn" data-filter="pending" aria-pressed="false">Pending</button>
+            </div>
 
             <!-- Habits Display -->
             <div class="habit-grid" id="habitGrid"></div>

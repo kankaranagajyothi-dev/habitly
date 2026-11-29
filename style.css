@@ -129,8 +129,7 @@ body {
     flex-wrap: wrap;
 }
 
-.habit-form input,
-.habit-form select {
+.habit-form input[type="text"] {
     flex: 1;
     min-width: 150px;
     padding: 13px;
@@ -142,14 +141,9 @@ body {
     outline: none;
 }
 
-.habit-form input:focus,
-.habit-form select:focus {
+.habit-form input[type="text"]:focus {
     border-color: #0f766e;
     box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
-}
-
-.habit-form select {
-    cursor: pointer;
 }
 
 .habit-form button {
@@ -165,6 +159,49 @@ body {
 
 .habit-form button:hover {
     background: #115e59;
+}
+
+
+/* Clickable emoji selection area */
+.emoji-picker {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.emoji-option {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: inherit;
+    font-size: 23px;
+    line-height: 1;
+    padding: 0;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.emoji-option:hover {
+    background: #ecfeff;
+    border-color: #0f766e;
+    transform: translateY(-2px);
+}
+
+.emoji-option.selected {
+    background: #ccfbf1;
+    border: 2px solid #0f766e;
+    box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.10);
 }
 
 /* Habit cards */
@@ -292,8 +329,7 @@ footer {
         flex-direction: column;
     }
 
-    .habit-form input,
-    .habit-form select,
+    .habit-form input[type="text"],
     .habit-form button {
         width: 100%;
     }
@@ -304,5 +340,139 @@ footer {
 
     .habit-actions {
         width: 100%;
+    }
+}
+
+
+/* Week 3: Weekly activity chart */
+.weekly-section {
+    background: white;
+    padding: 24px;
+    border-radius: 14px;
+    margin-bottom: 35px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.weekly-section .section-heading {
+    margin-bottom: 22px;
+}
+
+.weekly-section .section-heading p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.weekly-chart {
+    min-height: 210px;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+    align-items: end;
+}
+
+.chart-day {
+    min-width: 0;
+    height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.chart-value {
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.chart-bar-track {
+    width: min(100%, 48px);
+    height: 130px;
+    background: #e2e8f0;
+    border-radius: 8px 8px 4px 4px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.chart-bar {
+    width: 100%;
+    min-height: 3px;
+    background: #14b8a6;
+    border-radius: 8px 8px 4px 4px;
+    transition: height 0.3s ease;
+}
+
+.chart-label {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Week 3: Habit filters */
+.habit-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.filter-btn {
+    border: 1px solid #cbd5e1;
+    background: white;
+    color: #475569;
+    padding: 9px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-btn:hover {
+    border-color: #0f766e;
+    color: #0f766e;
+}
+
+.filter-btn.active {
+    background: #0f766e;
+    border-color: #0f766e;
+    color: white;
+}
+
+.empty-message {
+    grid-column: 1 / -1;
+    background: white;
+    color: #64748b;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .weekly-section {
+        padding: 18px 12px;
+    }
+
+    .weekly-chart {
+        gap: 5px;
+    }
+
+    .chart-day {
+        height: 170px;
+    }
+
+    .chart-bar-track {
+        height: 110px;
+    }
+
+    .chart-value,
+    .chart-label {
+        font-size: 10px;
+    }
+
+    .filter-btn {
+        padding: 8px 12px;
     }
 }
