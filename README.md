@@ -51,5 +51,5 @@ https://github.com/kankaranagajyothi-dev/habitly/blob/main/Habitly%20%E2%80%94%2
 - Organization: CodGen
 - Internship: Frontend Development
 - Project: Habitly
-- Week 4: Polish, Dark Mode and Launch
+- Polish, Dark Mode and Launch
 
