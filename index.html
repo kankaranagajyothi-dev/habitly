@@ -1,142 +1,208 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Habitly - Daily Habit Tracker</title>
-
-    <link rel="stylesheet" href="style.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Habitly helps you build better habits, one day at a time.">
+  <title>Habitly — Build better days</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem("habitlyTheme");
+        const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = saved || preferred;
+      } catch (_) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
 </head>
-
 <body>
-
-    <!-- Header -->
-    <header class="header">
-        <h1>Habitly 🌱</h1>
-        <p id="currentDate"></p>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Habitly home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>habitly<span class="brand-period">.</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="today-label" id="currentDate"></span>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Toggle colour theme">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-text">Dark mode</span>
+        </button>
+      </div>
     </header>
 
-    <main class="container">
+    <main id="mainContent">
+      <section class="welcome-row" aria-labelledby="pageTitle">
+        <div>
+          <p class="eyebrow" id="greeting">YOUR DAILY RESET</p>
+          <h1 id="pageTitle">Small steps. <span>Big change.</span></h1>
+          <p class="welcome-copy">A little progress each day adds up to remarkable results.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <span class="art-sun"></span><span class="art-leaf leaf-one">✦</span><span class="art-leaf leaf-two">✧</span>
+          <span class="art-caption">GROW AT<br>YOUR PACE</span>
+        </div>
+      </section>
 
-        <!-- Welcome Section -->
-        <section class="welcome">
-            <h2 id="greeting">Welcome back! 👋</h2>
-            <p>Small steps every day lead to big changes.</p>
-        </section>
+      <section class="quote-card" aria-label="Daily inspiration">
+        <div class="quote-symbol" aria-hidden="true">“</div>
+        <div class="quote-content">
+          <p id="quote">Success is the sum of small efforts repeated day in and day out.</p>
+          <span id="quoteAuthor">— Robert Collier</span>
+        </div>
+        <span class="quote-spark" aria-hidden="true">✳</span>
+      </section>
 
-        <!-- Daily Quote -->
-        <section class="quote-card">
-            <h3>✨ Daily Motivation</h3>
-            <p id="quote">Loading your daily quote...</p>
-            <span id="quoteAuthor"></span>
-        </section>
+      <section class="stats-grid" aria-label="Your habit statistics">
+        <article class="stat-card stat-primary">
+          <div class="stat-top"><span class="stat-icon">✓</span><span class="stat-label">TODAY'S PROGRESS</span></div>
+          <div class="stat-value" id="doneToday">0/5</div>
+          <div class="progress-track" role="progressbar" id="todayProgressBar" aria-label="Today's completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="todayProgressFill"></span>
+          </div>
+          <p class="stat-foot" id="todayProgressText">You're just getting started</p>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon icon-orange">♨</span><span class="stat-label">BEST STREAK</span></div>
+          <div class="stat-value" id="bestStreak">0 <small>days</small></div>
+          <p class="stat-foot">Your longest consistency run</p>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon icon-purple">↗</span><span class="stat-label">WEEKLY COMPLETION</span></div>
+          <div class="stat-value" id="weeklyProgress">0%</div>
+          <div class="progress-track purple-track" role="progressbar" id="weekProgressBar" aria-label="Weekly completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="weekProgressFill"></span>
+          </div>
+          <p class="stat-foot">Across the last seven days</p>
+        </article>
+      </section>
 
-        <!-- Dashboard Statistics -->
-        <section class="stats">
-
-            <div class="stat-card">
-                <h3>Done Today</h3>
-                <p id="doneToday">0/0</p>
+      <div class="dashboard-grid">
+        <section class="panel habits-panel" aria-labelledby="habitsHeading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">MAKE IT HAPPEN</p>
+              <h2 id="habitsHeading">Your habits</h2>
             </div>
+            <span class="count-pill" id="habitCount">5 habits</span>
+          </div>
 
-            <div class="stat-card">
-                <h3>Best Streak</h3>
-                <p id="bestStreak">0 Days</p>
+          <form id="habitForm" class="add-habit-form">
+            <label class="field-label" for="habitName">Add a new habit</label>
+            <div class="form-row">
+              <input id="habitName" name="habitName" type="text" maxlength="48" placeholder="e.g. Read for 20 minutes" autocomplete="off" required>
+              <input type="hidden" id="habitEmoji" value="📚">
+              <button class="add-button" type="submit"><span aria-hidden="true">＋</span> Add habit</button>
             </div>
-
-            <div class="stat-card">
-                <h3>This Week</h3>
-                <p id="weeklyProgress">0%</p>
+            <div class="emoji-row">
+              <span class="emoji-label">Choose an icon</span>
+              <div class="emoji-picker" id="emojiPicker" role="group" aria-label="Choose a habit emoji">
+                <button type="button" class="emoji-option selected" data-emoji="📚" aria-label="Books" aria-pressed="true">📚</button>
+                <button type="button" class="emoji-option" data-emoji="💧" aria-label="Water" aria-pressed="false">💧</button>
+                <button type="button" class="emoji-option" data-emoji="🏃" aria-label="Running" aria-pressed="false">🏃</button>
+                <button type="button" class="emoji-option" data-emoji="💻" aria-label="Laptop" aria-pressed="false">💻</button>
+                <button type="button" class="emoji-option" data-emoji="😴" aria-label="Sleep" aria-pressed="false">😴</button>
+                <button type="button" class="emoji-option" data-emoji="🌱" aria-label="Plant" aria-pressed="false">🌱</button>
+                <button type="button" class="emoji-option" data-emoji="🧘" aria-label="Meditation" aria-pressed="false">🧘</button>
+                <button type="button" class="emoji-option" data-emoji="✍️" aria-label="Writing" aria-pressed="false">✍️</button>
+                <button type="button" class="emoji-option" data-emoji="🎯" aria-label="Target" aria-pressed="false">🎯</button>
+                <button type="button" class="emoji-option" data-emoji="🥗" aria-label="Healthy food" aria-pressed="false">🥗</button>
+                <button type="button" class="emoji-option" data-emoji="🎨" aria-label="Art" aria-pressed="false">🎨</button>
+                <button type="button" class="emoji-option" data-emoji="🌟" aria-label="Star" aria-pressed="false">🌟</button>
+                <button type="button" class="emoji-option" data-emoji="🏆" aria-label="Trophy" aria-pressed="false">🏆</button>
+                <button type="button" class="emoji-option" data-emoji="⭐" aria-label="Star" aria-pressed="false">⭐</button>
+                <button type="button" class="emoji-option" data-emoji="🔥" aria-label="Fire" aria-pressed="false">🔥</button>
+                <button type="button" class="emoji-option" data-emoji="🌈" aria-label="Rainbow" aria-pressed="false">🌈</button>
+                <button type="button" class="emoji-option" data-emoji="🍎" aria-label="Apple" aria-pressed="false">🍎</button>
+                <button type="button" class="emoji-option" data-emoji="🍓" aria-label="Strawberry" aria-pressed="false">🍓</button>
+                <button type="button" class="emoji-option" data-emoji="🥑" aria-label="Avocado" aria-pressed="false">🥑</button>
+                <button type="button" class="emoji-option" data-emoji="🥦" aria-label="Broccoli" aria-pressed="false">🥦</button>
+                <button type="button" class="emoji-option" data-emoji="🚴" aria-label="Cycling" aria-pressed="false">🚴</button>
+                <button type="button" class="emoji-option" data-emoji="🏊" aria-label="Swimming" aria-pressed="false">🏊</button>
+                <button type="button" class="emoji-option" data-emoji="⚽" aria-label="Football" aria-pressed="false">⚽</button>
+                <button type="button" class="emoji-option" data-emoji="🏸" aria-label="Badminton" aria-pressed="false">🏸</button>
+                <button type="button" class="emoji-option" data-emoji="💪" aria-label="Strength" aria-pressed="false">💪</button>
+                <button type="button" class="emoji-option" data-emoji="🕺" aria-label="Dance" aria-pressed="false">🕺</button>
+                <button type="button" class="emoji-option" data-emoji="🎧" aria-label="Music" aria-pressed="false">🎧</button>
+                <button type="button" class="emoji-option" data-emoji="🎤" aria-label="Singing" aria-pressed="false">🎤</button>
+                <button type="button" class="emoji-option" data-emoji="📝" aria-label="Notes" aria-pressed="false">📝</button>
+                <button type="button" class="emoji-option" data-emoji="🖊️" aria-label="Pen" aria-pressed="false">🖊️</button>
+                <button type="button" class="emoji-option" data-emoji="🧠" aria-label="Brain" aria-pressed="false">🧠</button>
+                <button type="button" class="emoji-option" data-emoji="🧩" aria-label="Puzzle" aria-pressed="false">🧩</button>
+                <button type="button" class="emoji-option" data-emoji="🧪" aria-label="Science" aria-pressed="false">🧪</button>
+                <button type="button" class="emoji-option" data-emoji="🌻" aria-label="Sunflower" aria-pressed="false">🌻</button>
+                <button type="button" class="emoji-option" data-emoji="🌍" aria-label="Earth" aria-pressed="false">🌍</button>
+                <button type="button" class="emoji-option" data-emoji="🐱" aria-label="Cat" aria-pressed="false">🐱</button>
+                <button type="button" class="emoji-option" data-emoji="🐶" aria-label="Dog" aria-pressed="false">🐶</button>
+                <button type="button" class="emoji-option" data-emoji="🐾" aria-label="Paw prints" aria-pressed="false">🐾</button>
+                <button type="button" class="emoji-option" data-emoji="🛏️" aria-label="Bed" aria-pressed="false">🛏️</button>
+                <button type="button" class="emoji-option" data-emoji="🪥" aria-label="Toothbrush" aria-pressed="false">🪥</button>
+                <button type="button" class="emoji-option" data-emoji="🧼" aria-label="Soap" aria-pressed="false">🧼</button>
+                <button type="button" class="emoji-option" data-emoji="🧴" aria-label="Skincare" aria-pressed="false">🧴</button>
+                <button type="button" class="emoji-option" data-emoji="☀️" aria-label="Sun" aria-pressed="false">☀️</button>
+                <button type="button" class="emoji-option" data-emoji="🌙" aria-label="Moon" aria-pressed="false">🌙</button>
+                <button type="button" class="emoji-option" data-emoji="☕" aria-label="Coffee" aria-pressed="false">☕</button>
+                <button type="button" class="emoji-option" data-emoji="🍵" aria-label="Tea" aria-pressed="false">🍵</button>
+                <button type="button" class="emoji-option" data-emoji="💊" aria-label="Medicine" aria-pressed="false">💊</button>
+                <button type="button" class="emoji-option" data-emoji="❤️" aria-label="Heart" aria-pressed="false">❤️</button>
+                <button type="button" class="emoji-option" data-emoji="🧡" aria-label="Orange heart" aria-pressed="false">🧡</button>
+                <button type="button" class="emoji-option" data-emoji="💚" aria-label="Green heart" aria-pressed="false">💚</button>
+                <button type="button" class="emoji-option" data-emoji="✨" aria-label="Sparkles" aria-pressed="false">✨</button>
+                <button type="button" class="emoji-option" data-emoji="🎁" aria-label="Gift" aria-pressed="false">🎁</button>
+                <button type="button" class="emoji-option" data-emoji="✈️" aria-label="Travel" aria-pressed="false">✈️</button>
+                <button type="button" class="emoji-option" data-emoji="🚶" aria-label="Walking" aria-pressed="false">🚶</button>
+                <button type="button" class="emoji-option" data-emoji="🧹" aria-label="Cleaning" aria-pressed="false">🧹</button>
+                <button type="button" class="emoji-option" data-emoji="🪴" aria-label="Gardening" aria-pressed="false">🪴</button>
+                <button type="button" class="emoji-option" data-emoji="📅" aria-label="Calendar" aria-pressed="false">📅</button>
+                <button type="button" class="emoji-option" data-emoji="⏰" aria-label="Alarm clock" aria-pressed="false">⏰</button>
+                <button type="button" class="emoji-option" data-emoji="💰" aria-label="Savings" aria-pressed="false">💰</button>
+              </div>
             </div>
+          </form>
 
-        </section>
-
-        <!-- Weekly Activity Chart -->
-        <section class="weekly-section">
-            <div class="section-heading">
-                <h2>Weekly Activity 📊</h2>
-                <p>Your completed habits over the last 7 days</p>
-            </div>
-            <div class="weekly-chart" id="weeklyChart" role="img" aria-label="Habit completions for the last seven days"></div>
-        </section>
-
-        <!-- Habit Section -->
-        <section class="habit-section">
-
-            <div class="section-heading">
-                <h2>My Habits 🎯</h2>
-            </div>
-
-            <!-- Add Habit Form -->
-            <form id="habitForm" class="habit-form">
-
-                <input
-                    type="text"
-                    id="habitName"
-                    placeholder="Enter a new habit"
-                    maxlength="40"
-                    required
-                >
-
-                <!-- Click an emoji to choose it -->
-                <div class="emoji-picker" id="emojiPicker" role="group" aria-label="Choose an emoji">
-                    <button type="button" class="emoji-option selected" data-emoji="🌟" aria-label="Star" aria-pressed="true">🌟</button>
-                    <button type="button" class="emoji-option" data-emoji="📚" aria-label="Books" aria-pressed="false">📚</button>
-                    <button type="button" class="emoji-option" data-emoji="💧" aria-label="Water" aria-pressed="false">💧</button>
-                    <button type="button" class="emoji-option" data-emoji="🏃" aria-label="Exercise" aria-pressed="false">🏃</button>
-                    <button type="button" class="emoji-option" data-emoji="💻" aria-label="Coding" aria-pressed="false">💻</button>
-                    <button type="button" class="emoji-option" data-emoji="🌙" aria-label="Sleep" aria-pressed="false">🌙</button>
-                    <button type="button" class="emoji-option" data-emoji="🚶" aria-label="Walking" aria-pressed="false">🚶</button>
-                    <button type="button" class="emoji-option" data-emoji="🧘" aria-label="Meditation" aria-pressed="false">🧘</button>
-                    <button type="button" class="emoji-option" data-emoji="🍎" aria-label="Healthy food" aria-pressed="false">🍎</button>
-                    <button type="button" class="emoji-option" data-emoji="🎯" aria-label="Goals" aria-pressed="false">🎯</button>
-                    <button type="button" class="emoji-option" data-emoji="🎨" aria-label="Art" aria-pressed="false">🎨</button>
-                    <button type="button" class="emoji-option" data-emoji="✍️" aria-label="Writing" aria-pressed="false">✍️</button>
-                    <button type="button" class="emoji-option" data-emoji="🎵" aria-label="Music" aria-pressed="false">🎵</button>
-                    <button type="button" class="emoji-option" data-emoji="🏋️" aria-label="Fitness" aria-pressed="false">🏋️</button>
-                    <button type="button" class="emoji-option" data-emoji="❤️" aria-label="Health" aria-pressed="false">❤️</button>
-                    <button type="button" class="emoji-option" data-emoji="🌱" aria-label="Growth" aria-pressed="false">🌱</button>
-                    <button type="button" class="emoji-option" data-emoji="🧹" aria-label="Cleaning" aria-pressed="false">🧹</button>
-                    <button type="button" class="emoji-option" data-emoji="💰" aria-label="Saving" aria-pressed="false">💰</button>
-                    <button type="button" class="emoji-option" data-emoji="📝" aria-label="Study" aria-pressed="false">📝</button>
-                    <button type="button" class="emoji-option" data-emoji="🚴" aria-label="Cycling" aria-pressed="false">🚴</button>
-                    <button type="button" class="emoji-option" data-emoji="☕" aria-label="Coffee" aria-pressed="false">☕</button>
-                    <button type="button" class="emoji-option" data-emoji="🐶" aria-label="Pets" aria-pressed="false">🐶</button>
-                    <button type="button" class="emoji-option" data-emoji="🌞" aria-label="Sunshine" aria-pressed="false">🌞</button>
-                    <button type="button" class="emoji-option" data-emoji="🧠" aria-label="Mindfulness" aria-pressed="false">🧠</button>
-                </div>
-
-                <input type="hidden" id="habitEmoji" value="🌟">
-                <button type="submit">+ Add Habit</button>
-
-            </form>
-
-            <!-- Habit Filters -->
+          <div class="habit-list-heading">
+            <h3>Daily checklist</h3>
             <div class="habit-filters" role="group" aria-label="Filter habits">
-                <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-                <button type="button" class="filter-btn" data-filter="done" aria-pressed="false">Done today</button>
-                <button type="button" class="filter-btn" data-filter="pending" aria-pressed="false">Pending</button>
+              <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+              <button class="filter-btn" type="button" data-filter="done" aria-pressed="false">Done</button>
+              <button class="filter-btn" type="button" data-filter="pending" aria-pressed="false">Pending</button>
             </div>
-
-            <!-- Habits Display -->
-            <div class="habit-grid" id="habitGrid"></div>
-
+          </div>
+          <div id="habitGrid" class="habit-grid" aria-live="polite" aria-relevant="additions removals text"></div>
+          <p class="sr-only" id="announcer" role="status" aria-live="polite"></p>
         </section>
 
+        <aside class="panel insights-panel" aria-labelledby="insightsHeading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">KEEP YOUR MOMENTUM</p>
+              <h2 id="insightsHeading">This week</h2>
+            </div>
+            <span class="week-icon" aria-hidden="true">↗</span>
+          </div>
+          <p class="panel-description">Your daily habit activity over the last seven days.</p>
+          <div class="weekly-chart" id="weeklyChart" aria-label="Weekly habit completion chart"></div>
+          <div class="chart-legend"><span class="legend-dot"></span> Habits completed</div>
+          <div class="insight-note">
+            <span class="note-icon" aria-hidden="true">✦</span>
+            <p><strong>Consistency over intensity.</strong><br>Showing up for a few minutes is still a win.</p>
+          </div>
+        </aside>
+      </div>
+      <footer class="footer">
+        <span>Made for your next small win <span aria-hidden="true">✳</span></span>
+        <span>Habitly · Your progress stays on this device</span>
+      </footer>
     </main>
-
-    <!-- Footer -->
-    <footer>
-        <p>Made with 💚 | CodGen Frontend Internship</p>
-    </footer>
-
-    <!-- JavaScript -->
-    <script src="script.js"></script>
-
+  </div>
+  <script src="script.js" defer></script>
 </body>
 </html>
